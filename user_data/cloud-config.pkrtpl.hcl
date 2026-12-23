@@ -34,5 +34,5 @@ write_files:
 runcmd:
   - systemctl enable qemu-guest-agent
   - systemctl start qemu-guest-agent
-  - /usr/local/bin/instance-setup.sh
+  - ${user_script_vars} /usr/local/bin/instance-setup.sh
 

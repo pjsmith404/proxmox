@@ -9,6 +9,7 @@ resource "proxmox_virtual_environment_file" "ansible_config" {
       ssh_authorized_key = trimspace(data.local_file.ssh_public_key.content)
       ansible_pub_key    = var.ansible_pub_key
       user_script_base64 = filebase64("${abspath(path.root)}/user_data/ansible.sh")
+      user_script_vars = ""
     })
     file_name = "cloud-config-ansible.yaml"
   }

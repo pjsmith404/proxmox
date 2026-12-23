@@ -17,3 +17,9 @@ variable "ansible_pub_key" {
   type        = string
   description = "The public key for ansible"
 }
+
+variable "tailscale_auth_key" {
+  type = string
+  description = "Auth key for tailscale initialisation"
+}
+
