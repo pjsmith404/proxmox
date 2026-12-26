@@ -1,3 +1,20 @@
+resource "proxmox_virtual_environment_file" "nginx_config" {
+  content_type = "snippets"
+  node_name    = "pve"
+  datastore_id = "local"
+
+  source_raw {
+    data = templatefile("${abspath(path.root)}/user_data/cloud-config.pkrtpl.hcl", {
+      hostname           = "nginx"
+      ssh_authorized_key = trimspace(data.local_file.ssh_public_key.content)
+      ansible_pub_key    = var.ansible_pub_key
+      user_script_base64 = filebase64("${abspath(path.root)}/user_data/nginx.sh")
+      user_script_vars = ""
+    })
+    file_name = "cloud-config-nginx.yaml"
+  }
+}
+
 resource "proxmox_virtual_environment_vm" "nginx" {
   name      = "nginx"
   node_name = "pve"
@@ -6,18 +23,35 @@ resource "proxmox_virtual_environment_vm" "nginx" {
     enabled = true
   }
 
-  scsi_hardware = "virtio-scsi-single"
+  stop_on_destroy = true
 
-  cpu {
-    cores = 1
-    type  = "x86-64-v2-AES"
+  initialization {
+    ip_config {
+      ipv4 {
+        address = "dhcp"
+      }
+      ipv6 {
+        address = "dhcp"
+      }
+    }
+
+    user_data_file_id = proxmox_virtual_environment_file.nginx_config.id
   }
 
   memory {
     dedicated = 1024
   }
 
-  operating_system {
-    type = "l26"
+  network_device {
+    bridge = "vmbr0"
+  }
+
+  disk {
+    datastore_id = "local-lvm"
+    import_from  = proxmox_download_file.debian_cloud_image.id
+    interface    = "virtio0"
+    iothread     = true
+    discard      = "on"
+    size         = 20
   }
 }

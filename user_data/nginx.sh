@@ -21,11 +21,11 @@ nginx_dir="/etc/nginx"
 # TODO: Figure out certbot bootstrap on new host.
 # Got ourselves a chicken\egg scenario with DNS config and pointing at the new server
 # Certbot
-certbot certonly --nginx --agree-tos -d syphilicious.net
-certbot certonly --nginx --agree-tos -d jelly.syphilicious.net
+#certbot certonly --nginx --agree-tos -d syphilicious.net
+#certbot certonly --nginx --agree-tos -d jelly.syphilicious.net
 
 # Configure sites
-cp "$media_dir/nginx/*" "$nginx_dir/sites-available/"
+cp $media_dir/nginx/* "$nginx_dir/sites-available/"
 ln -s "$nginx_dir/sites-available/jellyfin" "$nginx_dir/sites-enabled/jellyfin"
 ln -s "$nginx_dir/sites-available/base" "$nginx_dir/sites-enabled/base"
 rm "$nginx_dir/sites-enabled/default"
