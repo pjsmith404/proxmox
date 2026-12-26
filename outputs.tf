@@ -22,3 +22,8 @@ output "tailscale_ipv6" {
   description = "IPv6 addresses"
   value       = proxmox_virtual_environment_vm.tailscale.ipv6_addresses[1]
 }
+
+output "dns_ipv6" {
+  description = "IPv6 addresses"
+  value = proxmox_virtual_environment_vm.dns.ipv6_addresses[1]
+}
